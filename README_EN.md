@@ -18,7 +18,7 @@ This repository presents a digital-clock project through two implementations: an
 
 | Implementation | Platform | Main mechanisms | Entry point |
 | --- | --- | --- | --- |
-| STM32 | STM32F103, STM32CubeMX, Keil MDK-ARM | TIM1, GPIO interrupts, USART, multiplexed display | [main.c](电子钟——STM32/【项目代码】/F103-7SEG/STM32-7SEG/Core/Src/main.c) |
+| STM32 | STM32F103, STM32CubeMX, Keil MDK-ARM | TIM1, GPIO interrupts, USART, multiplexed display | [main.c](电子钟——STM32/【项目代码】电子钟STM32/F103-7SEG/STM32-7SEG/Core/Src/main.c) |
 | 8086 | Proteus 8086 simulation | 8259 timer interrupt, 8255 I/O, segment display, alarm output | [main.asm](电子钟——汇编语言版/【项目代码】电子钟/8086_1/main.asm) |
 
 ## STM32 Version
@@ -41,12 +41,12 @@ The clock starts at `00:00:00`. The start button enables a one-second TIM1 updat
 ### Reproduce
 
 1. Install STM32CubeMX (or STM32CubeIDE) and Keil MDK-ARM. Prepare an STM32F103 board, a six-digit seven-segment display, buttons, a buzzer, and LEDs.
-2. Open [STM32-7SEG.ioc](电子钟——STM32/【项目代码】/F103-7SEG/STM32-7SEG/STM32-7SEG.ioc) to inspect or regenerate the peripheral configuration.
-3. Open [STM32-7SEG.uvprojx](电子钟——STM32/【项目代码】/F103-7SEG/STM32-7SEG/MDK-ARM/STM32-7SEG.uvprojx) in Keil. Restore/install STM32F1 HAL/CMSIS dependencies, then build and flash.
+2. Open [STM32-7SEG.ioc](电子钟——STM32/【项目代码】电子钟STM32/F103-7SEG/STM32-7SEG/STM32-7SEG.ioc) to inspect or regenerate the peripheral configuration.
+3. Open [STM32-7SEG.uvprojx](电子钟——STM32/【项目代码】电子钟STM32/F103-7SEG/STM32-7SEG/MDK-ARM/STM32-7SEG.uvprojx) in Keil. Restore/install STM32F1 HAL/CMSIS dependencies, then build and flash.
 4. Send a six-character ASCII alarm time through UART, with no whitespace or newline.
 5. Use the buttons to start, reset, and calibrate the clock; observe the display, buzzer, and LEDs.
 
-For the matching circuit simulation, open [STM32-TEST.pdsprj](电子钟——STM32/【项目代码】/F103-7SEG/STM32-TEST.pdsprj).
+For the matching circuit simulation, open [STM32-TEST.pdsprj](电子钟——STM32/【项目代码】电子钟STM32/F103-7SEG/STM32-TEST.pdsprj).
 
 `Drivers/` is not published in order to avoid redistributing generated third-party libraries and to keep the repository compact. Regenerate it from the `.ioc` file with CubeMX/STM32CubeIDE when needed.
 
@@ -84,13 +84,13 @@ The 8086 implementation stores time in `HOU`, `MIN`, and `SEC`. Its timer interr
 
 | Path | Purpose |
 | --- | --- |
-| [main.c](电子钟——STM32/【项目代码】/F103-7SEG/STM32-7SEG/Core/Src/main.c) | STM32 application logic: display scan, callbacks, timekeeping, alarm, LEDs, and buzzer. |
-| [gpio.c](电子钟——STM32/【项目代码】/F103-7SEG/STM32-7SEG/Core/Src/gpio.c) | GPIO initialization and external-interrupt configuration. |
-| [tim.c](电子钟——STM32/【项目代码】/F103-7SEG/STM32-7SEG/Core/Src/tim.c) | TIM1 configuration. |
-| [usart.c](电子钟——STM32/【项目代码】/F103-7SEG/STM32-7SEG/Core/Src/usart.c) | USART1 initialization for alarm input. |
-| [STM32-7SEG.ioc](电子钟——STM32/【项目代码】/F103-7SEG/STM32-7SEG/STM32-7SEG.ioc) | CubeMX configuration source for regenerating the HAL project skeleton. |
-| [STM32-7SEG.uvprojx](电子钟——STM32/【项目代码】/F103-7SEG/STM32-7SEG/MDK-ARM/STM32-7SEG.uvprojx) | Keil MDK-ARM project entry. |
-| [STM32-TEST.pdsprj](电子钟——STM32/【项目代码】/F103-7SEG/STM32-TEST.pdsprj) | Proteus simulation project for the STM32 version. |
+| [main.c](电子钟——STM32/【项目代码】电子钟STM32/F103-7SEG/STM32-7SEG/Core/Src/main.c) | STM32 application logic: display scan, callbacks, timekeeping, alarm, LEDs, and buzzer. |
+| [gpio.c](电子钟——STM32/【项目代码】电子钟STM32/F103-7SEG/STM32-7SEG/Core/Src/gpio.c) | GPIO initialization and external-interrupt configuration. |
+| [tim.c](电子钟——STM32/【项目代码】电子钟STM32/F103-7SEG/STM32-7SEG/Core/Src/tim.c) | TIM1 configuration. |
+| [usart.c](电子钟——STM32/【项目代码】电子钟STM32/F103-7SEG/STM32-7SEG/Core/Src/usart.c) | USART1 initialization for alarm input. |
+| [STM32-7SEG.ioc](电子钟——STM32/【项目代码】电子钟STM32/F103-7SEG/STM32-7SEG/STM32-7SEG.ioc) | CubeMX configuration source for regenerating the HAL project skeleton. |
+| [STM32-7SEG.uvprojx](电子钟——STM32/【项目代码】电子钟STM32/F103-7SEG/STM32-7SEG/MDK-ARM/STM32-7SEG.uvprojx) | Keil MDK-ARM project entry. |
+| [STM32-TEST.pdsprj](电子钟——STM32/【项目代码】电子钟STM32/F103-7SEG/STM32-TEST.pdsprj) | Proteus simulation project for the STM32 version. |
 | [main.asm](电子钟——汇编语言版/【项目代码】电子钟/8086_1/main.asm) | 8086 core program: 8259 initialization, ISR, buttons, display, and alarm. |
 | [model.pdsprj](电子钟——汇编语言版/【项目代码】电子钟/model.pdsprj) | Proteus schematic and simulation configuration. |
 
