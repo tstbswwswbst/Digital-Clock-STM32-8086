@@ -18,7 +18,7 @@
 
 | 实现 | 平台 | 核心机制 | 入口 |
 | --- | --- | --- | --- |
-| STM32 版 | STM32F103 + STM32CubeMX + Keil MDK-ARM | TIM1、GPIO 外部中断、USART、数码管动态扫描 | [main.c](电子钟——STM32/【项目代码】/F103-7SEG/STM32-7SEG/Core/Src/main.c) |
+| STM32 版 | STM32F103 + STM32CubeMX + Keil MDK-ARM | TIM1、GPIO 外部中断、USART、数码管动态扫描 | [main.c](电子钟——STM32/【项目代码】电子钟STM32/F103-7SEG/STM32-7SEG/Core/Src/main.c) |
 | 8086 版 | Proteus 8086 仿真 | 8259 定时中断、8255 I/O、段码显示、报警输出 | [main.asm](电子钟——汇编语言版/【项目代码】电子钟/8086_1/main.asm) |
 
 ## STM32 版功能与操作
@@ -43,12 +43,12 @@
 ### 复现步骤
 
 1. 安装 STM32CubeMX（或 STM32CubeIDE）和 Keil MDK-ARM，并准备 STM32F103 开发板、六位七段数码管、按键、蜂鸣器及 LED。
-2. 打开 [STM32-7SEG.ioc](电子钟——STM32/【项目代码】/F103-7SEG/STM32-7SEG/STM32-7SEG.ioc) 查看/恢复 CubeMX 外设配置。
-3. 在 Keil 中打开 [STM32-7SEG.uvprojx](电子钟——STM32/【项目代码】/F103-7SEG/STM32-7SEG/MDK-ARM/STM32-7SEG.uvprojx)，安装或恢复 STM32F1 HAL/CMSIS 依赖后编译下载。
+2. 打开 [STM32-7SEG.ioc](电子钟——STM32/【项目代码】电子钟STM32/F103-7SEG/STM32-7SEG/STM32-7SEG.ioc) 查看/恢复 CubeMX 外设配置。
+3. 在 Keil 中打开 [STM32-7SEG.uvprojx](电子钟——STM32/【项目代码】电子钟STM32/F103-7SEG/STM32-7SEG/MDK-ARM/STM32-7SEG.uvprojx)，安装或恢复 STM32F1 HAL/CMSIS 依赖后编译下载。
 4. 以 6 个 ASCII 数字经串口发送闹钟时间，例如 `081530` 表示 `08:15:30`；不要附带空格或换行。
 5. 使用按键启动、复位或校准时间，观察数码管、蜂鸣器与状态灯响应。
 
-如需查看对应的电路仿真工程，可打开 [STM32-TEST.pdsprj](电子钟——STM32/【项目代码】/F103-7SEG/STM32-TEST.pdsprj)。
+如需查看对应的电路仿真工程，可打开 [STM32-TEST.pdsprj](电子钟——STM32/【项目代码】电子钟STM32/F103-7SEG/STM32-TEST.pdsprj)。
 
 > `Drivers/` 未随仓库发布，以避免重复分发 CubeMX 生成的第三方库并控制文件数量。缺失时可在 CubeMX/STM32CubeIDE 重新生成，或按项目的 `.ioc` 文件恢复。
 
@@ -87,13 +87,13 @@
 
 | 路径 | 作用 |
 | --- | --- |
-| [main.c](电子钟——STM32/【项目代码】/F103-7SEG/STM32-7SEG/Core/Src/main.c) | STM32 应用核心：动态扫描、按键/串口回调、计时、闹钟和 LED/蜂鸣器控制。 |
-| [gpio.c](电子钟——STM32/【项目代码】/F103-7SEG/STM32-7SEG/Core/Src/gpio.c) | GPIO 初始化与外部中断引脚配置。 |
-| [tim.c](电子钟——STM32/【项目代码】/F103-7SEG/STM32-7SEG/Core/Src/tim.c) | TIM1 的计时配置。 |
-| [usart.c](电子钟——STM32/【项目代码】/F103-7SEG/STM32-7SEG/Core/Src/usart.c) | USART1 初始化，用于闹钟时间输入。 |
-| [STM32-7SEG.ioc](电子钟——STM32/【项目代码】/F103-7SEG/STM32-7SEG/STM32-7SEG.ioc) | CubeMX 配置源，可用于重新生成 HAL 工程骨架。 |
-| [STM32-7SEG.uvprojx](电子钟——STM32/【项目代码】/F103-7SEG/STM32-7SEG/MDK-ARM/STM32-7SEG.uvprojx) | Keil MDK-ARM 工程入口。 |
-| [STM32-TEST.pdsprj](电子钟——STM32/【项目代码】/F103-7SEG/STM32-TEST.pdsprj) | STM32 版的 Proteus 仿真工程文件。 |
+| [main.c](电子钟——STM32/【项目代码】电子钟STM32/F103-7SEG/STM32-7SEG/Core/Src/main.c) | STM32 应用核心：动态扫描、按键/串口回调、计时、闹钟和 LED/蜂鸣器控制。 |
+| [gpio.c](电子钟——STM32/【项目代码】电子钟STM32/F103-7SEG/STM32-7SEG/Core/Src/gpio.c) | GPIO 初始化与外部中断引脚配置。 |
+| [tim.c](电子钟——STM32/【项目代码】电子钟STM32/F103-7SEG/STM32-7SEG/Core/Src/tim.c) | TIM1 的计时配置。 |
+| [usart.c](电子钟——STM32/【项目代码】电子钟STM32/F103-7SEG/STM32-7SEG/Core/Src/usart.c) | USART1 初始化，用于闹钟时间输入。 |
+| [STM32-7SEG.ioc](电子钟——STM32/【项目代码】电子钟STM32/F103-7SEG/STM32-7SEG/STM32-7SEG.ioc) | CubeMX 配置源，可用于重新生成 HAL 工程骨架。 |
+| [STM32-7SEG.uvprojx](电子钟——STM32/【项目代码】电子钟STM32/F103-7SEG/STM32-7SEG/MDK-ARM/STM32-7SEG.uvprojx) | Keil MDK-ARM 工程入口。 |
+| [STM32-TEST.pdsprj](电子钟——STM32/【项目代码】电子钟STM32/F103-7SEG/STM32-TEST.pdsprj) | STM32 版的 Proteus 仿真工程文件。 |
 | [main.asm](电子钟——汇编语言版/【项目代码】电子钟/8086_1/main.asm) | 8086 仿真核心，包含 8259 初始化、中断服务、按键、显示和闹钟逻辑。 |
 | [model.pdsprj](电子钟——汇编语言版/【项目代码】电子钟/model.pdsprj) | Proteus 原理图与仿真配置。 |
 
